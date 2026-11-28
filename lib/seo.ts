@@ -26,7 +26,8 @@ export function buildMetadata({
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} — ${SITE_NAME}`;
 
   return {
-    title: fullTitle,
+    // absolute: шаблон «%s — ko:agency» в layout иначе добавит название второй раз
+    title: { absolute: fullTitle },
     description,
     keywords,
     alternates: {

@@ -4,6 +4,7 @@ import { Mail, Phone, MessageSquare, ArrowUpRight } from 'lucide-react';
 import { Link, useLocation, useNavigate } from '@/lib/router-shim';
 import { useLanguage } from '../lib/i18n/LanguageContext';
 import { CONTACTS_PAGE_URL, CONTACT_EMAILS, LEGAL_ENTITY } from '@/lib/contacts';
+import { openCookieSettings } from './CookieConsent';
 
 export function Footer() {
   const currentYear = new Date().getFullYear();
@@ -259,6 +260,12 @@ export function Footer() {
             <Link to="/legal/company" className="hover:text-[#E60000] transition-colors">
               Юр. информация
             </Link>
+            <Link to="/legal/offer" className="hover:text-[#E60000] transition-colors">
+              Оферта
+            </Link>
+            <button type="button" onClick={openCookieSettings} className="hover:text-[#E60000] transition-colors">
+              Настройки cookie
+            </button>
           </div>
         </div>
       </div>
