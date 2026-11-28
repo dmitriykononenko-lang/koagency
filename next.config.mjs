@@ -38,6 +38,14 @@ const nextConfig = {
     ];
   },
 
+  // Kommo-страницы «Финансов» (только английский, без шапки сайта): статические файлы в public, адреса из manifest — без .html
+  async rewrites() {
+    return [
+      { source: '/widgets/finance/en/support', destination: '/widgets/finance/en/support.html' },
+      { source: '/widgets/finance/en/privacy', destination: '/widgets/finance/en/privacy.html' },
+    ];
+  },
+
   // Базовые security и SEO заголовки
   async headers() {
     return [
