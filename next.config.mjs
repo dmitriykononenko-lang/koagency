@@ -33,6 +33,8 @@ const nextConfig = {
         permanent: true,
       },
       { source: '/widgets/hidden-fields', destination: '/widgets/hidden-field', permanent: true },
+      // manifest «Скрытия полей» ссылается и на /en/widgets/hidden-fields/instruction; английской инструкции пока нет — ведём на общую страницу
+      { source: '/en/widgets/hidden-fields/:path*', destination: '/widgets/hidden-field/:path*', permanent: false },
     ];
   },
 
