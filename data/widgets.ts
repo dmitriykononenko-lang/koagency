@@ -79,9 +79,9 @@ export const widgetsData: Record<string, Widget> = {
     ],
     tags: ['Звонки', 'Часовые пояса', 'amoCRM'],
     href: '/widgets/client-time',
-    // client_time_ko прошёл модерацию (pending_publish с 04.12.2026). Ссылку на карточку
-    // вписать сюда после кнопки «Опубликовать» в кабинете timekoagency.
-    amoMarketUrl: undefined,
+    // client_time_ko опубликован 07.12.2026. Публичной страницы карточки у amoМаркета нет:
+    // ссылка установки по client_id открывается без входа, показывает виджет и ведёт в аккаунт.
+    amoMarketUrl: 'https://www.amocrm.ru/oauth?client_id=e295d466-6397-4097-b45e-e98f94ca337c',
   },
   'task-templates': {
     slug: 'task-templates',
