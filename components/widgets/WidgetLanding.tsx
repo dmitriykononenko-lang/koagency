@@ -2,7 +2,7 @@
 
 import { Link } from '@/lib/router-shim';
 import { ArrowUpRight, Check } from 'lucide-react';
-import { PRIMARY_EMAIL } from '@/lib/contacts';
+import { PRIMARY_EMAIL, PRIMARY_PHONE, PRIMARY_PHONE_TEL } from '@/lib/contacts';
 import { widgetsData } from '@/data/widgets';
 import { AMO_MARKET_NOTE, AMO_MARKET_URL, widgetPages, type WidgetPageConfig } from '@/data/widgetPages';
 import { WidgetDemo } from './WidgetDemos';
@@ -28,7 +28,12 @@ function isExternal(href: string) {
 }
 
 export function WidgetLanding({ slug }: { slug: string }) {
-  const w: WidgetPageConfig = widgetPages[slug];
+  const page: WidgetPageConfig = widgetPages[slug];
+  // Карточка опубликована в amoМаркете: главная кнопка ведёт на неё.
+  const marketUrl = widgetsData[slug]?.amoMarketUrl;
+  const w: WidgetPageConfig = marketUrl
+    ? { ...page, status: 'в amoМаркете', primaryCta: 'Установить из amoМаркета', installUrl: marketUrl }
+    : page;
   const ext = isExternal(w.installUrl);
 
   return (
@@ -248,6 +253,9 @@ export function WidgetLanding({ slug }: { slug: string }) {
               ))}
               <a href={`mailto:${PRIMARY_EMAIL}`} className="flex items-center justify-between border-b border-black/10 py-4 text-[15px] hover:text-[#E60000]">
                 Почта <span className="font-mono text-sm">{PRIMARY_EMAIL}</span>
+              </a>
+              <a href={PRIMARY_PHONE_TEL} className="flex items-center justify-between border-b border-black/10 py-4 text-[15px] hover:text-[#E60000]">
+                Телефон <span className="font-mono text-sm">{PRIMARY_PHONE}</span>
               </a>
               <div className="flex items-center justify-between border-b border-black/10 py-4 text-[15px]">
                 Часы поддержки <span className="font-mono text-sm">10:00–19:00 МСК</span>

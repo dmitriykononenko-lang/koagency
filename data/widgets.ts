@@ -12,6 +12,11 @@ export interface Widget {
   bullets: string[];
   tags: string[];
   href: string;
+  /**
+   * Ссылка на опубликованную карточку в amoМаркете. Пока пусто — на сайте плашка
+   * «Скоро в amoМаркете»; как только задана — кнопка «Установить из amoМаркета»
+   * в каталоге и на странице виджета. Ставить только после публикации в маркете.
+   */
   amoMarketUrl?: string;
 }
 
@@ -74,6 +79,9 @@ export const widgetsData: Record<string, Widget> = {
     ],
     tags: ['Звонки', 'Часовые пояса', 'amoCRM'],
     href: '/widgets/client-time',
+    // client_time_ko прошёл модерацию (pending_publish с 04.12.2026). Ссылку на карточку
+    // вписать сюда после кнопки «Опубликовать» в кабинете timekoagency.
+    amoMarketUrl: undefined,
   },
   'task-templates': {
     slug: 'task-templates',

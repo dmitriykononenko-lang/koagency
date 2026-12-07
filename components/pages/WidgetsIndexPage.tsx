@@ -93,7 +93,7 @@ export function WidgetsIndexPage() {
               const disabled = w.status === 'coming-soon';
               const CardInner = (
                 <Card
-                  className={`group h-full p-8 bg-white border-black/10 shadow-sm transition-all duration-300 ${
+                  className={`group relative h-full p-8 bg-white border-black/10 shadow-sm transition-all duration-300 ${
                     disabled
                       ? 'opacity-70'
                       : 'cursor-pointer hover:shadow-lg hover:border-[#E60000]/30 hover:-translate-y-1'
@@ -109,7 +109,17 @@ export function WidgetsIndexPage() {
                         <div className="mb-1 font-mono text-xs uppercase tracking-wider text-[#999999]">
                           {w.platform}
                         </div>
-                        <h2 className="text-xl font-semibold text-[#101010]">{w.title}</h2>
+                        <h2 className="text-xl font-semibold text-[#101010]">
+                          {disabled ? (
+                            w.title
+                          ) : (
+                            // Ссылка растянута на всю карточку (after:inset-0), чтобы внутри
+                            // могла стоять отдельная кнопка установки из amoМаркета.
+                            <Link to={w.href} className="after:absolute after:inset-0 after:content-['']">
+                              {w.title}
+                            </Link>
+                          )}
+                        </h2>
                       </div>
                     </div>
                     {!disabled && (
@@ -119,11 +129,23 @@ export function WidgetsIndexPage() {
 
                   {/* Status + tagline */}
                   <div className="mb-4 flex items-center gap-2 flex-wrap">
-                    <span
-                      className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${STATUS_STYLE[w.status]}`}
-                    >
-                      {STATUS_LABEL[w.status]}
-                    </span>
+                    {w.amoMarketUrl ? (
+                      <a
+                        href={w.amoMarketUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="relative z-10 inline-flex items-center gap-1 rounded-full bg-[#E60000] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#c40000]"
+                      >
+                        Установить из amoМаркета
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </a>
+                    ) : (
+                      <span
+                        className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[11px] font-medium ${STATUS_STYLE[w.status]}`}
+                      >
+                        {STATUS_LABEL[w.status]}
+                      </span>
+                    )}
                     <span className="text-[13px] text-[#666666]">{w.tagline}</span>
                   </div>
 
@@ -174,13 +196,7 @@ export function WidgetsIndexPage() {
                   viewport={{ once: true }}
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
                 >
-                  {disabled ? (
-                    <div className="block h-full">{CardInner}</div>
-                  ) : (
-                    <Link to={w.href} className="block h-full">
-                      {CardInner}
-                    </Link>
-                  )}
+                  <div className="block h-full">{CardInner}</div>
                 </motion.div>
               );
             })}
