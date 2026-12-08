@@ -153,7 +153,8 @@ export const widgetsData: Record<string, Widget> = {
     icon: 'Wallet',
     bullets: ['Вкладка в карточке сделки', 'Движение денег по месяцам', 'Выгрузка в Excel'],
     tags: ['Финансы', 'amoCRM'],
-    href: '/widgets/finance',
+    // Своей страницы виджета пока нет: временно ведём на поддержку (задача Next.js-страниц)
+    href: '/widgets/finance/support',
   },
 };
 
