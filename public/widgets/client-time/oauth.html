@@ -1,6 +1,41 @@
 <!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Виджет подключён</title><style>body{margin:0;background:#f6f6f6;color:#141414;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px 56px}h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:28px 0 8px}.sub{color:#6f6f6f;margin:0 0 24px}a{color:#d22730}ul,ol{padding-left:22px}li{margin-bottom:6px}.box{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:14px 18px}footer{margin-top:36px;color:#8a8a8a;font-size:14px}</style></head><body><main>
-<h1>Виджет подключён</h1><p class="sub">Widget connected</p><p>Вернитесь в amoCRM и откройте настройки виджета.</p><p>Return to amoCRM and open the widget settings.</p>
-<script>history.replaceState(null, '', location.pathname)</script>
-<footer><a href="support.html">Поддержка</a> · <a href="support-en.html">Support</a></footer>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Виджет подключён · Widget connected</title><style>body{margin:0;background:#f6f6f6;color:#141414;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px 56px}h1{font-size:30px;line-height:1.2;margin:0 0 6px}h2{font-size:19px;margin:28px 0 8px}.sub{color:#6f6f6f;margin:0 0 24px}a{color:#d22730}ul,ol{padding-left:22px}li{margin-bottom:6px}.box{background:#fff;border:1px solid #e5e5e5;border-radius:12px;padding:14px 18px}footer{margin-top:36px;color:#8a8a8a;font-size:14px}[hidden]{display:none}</style></head><body><main>
+<!-- После установки amoCRM и Kommo присылают сюда referer = адрес аккаунта. По нему показываем текст своей платформы. -->
+<div id="both">
+<h1>Виджет подключён</h1><p class="sub">Widget connected</p>
+<p>Вернитесь в свой аккаунт amoCRM или Kommo и откройте настройки виджета.</p>
+<p>Return to your amoCRM or Kommo account and open the widget settings.</p>
+</div>
+<div id="amo" hidden>
+<h1>Виджет подключён</h1><p class="sub">Widget connected</p>
+<p>Вернитесь в amoCRM и откройте настройки виджета.</p>
+<p><a class="back" href="#">Открыть настройки виджетов</a></p>
+</div>
+<div id="kommo" hidden lang="en">
+<h1>Widget connected</h1>
+<p>Return to Kommo and open the widget settings.</p>
+<p><a class="back" href="#">Open widget settings</a></p>
+</div>
+<footer id="f-ru"><a href="support.html">Поддержка</a> · <a href="support-en.html">Support</a></footer>
+<footer id="f-kommo" hidden><a href="https://koagencyglobal.com/widgets/client-time/support">Support</a> · <a href="https://koagencyglobal.com/widgets/client-time/privacy">Privacy policy</a></footer>
+<script>
+(function () {
+  var ref = (new URLSearchParams(location.search).get('referer') || '').toLowerCase();
+  history.replaceState(null, '', location.pathname); // код авторизации не оставляем в адресе
+  // Только поддомены amoCRM и Kommo, чтобы ссылка «назад» не вела на чужой сайт.
+  var m = ref.match(/^(?:https?:\/\/)?([a-z0-9-]+\.(amocrm\.ru|amocrm\.com|kommo\.com))\/?$/);
+  if (!m) return;
+  var kommo = m[2] !== 'amocrm.ru';
+  document.getElementById('both').hidden = true;
+  document.getElementById(kommo ? 'kommo' : 'amo').hidden = false;
+  if (kommo) {
+    document.documentElement.lang = 'en';
+    document.title = 'Widget connected';
+    document.getElementById('f-ru').hidden = true;
+    document.getElementById('f-kommo').hidden = false;
+  }
+  var links = document.querySelectorAll('.back');
+  for (var i = 0; i < links.length; i++) links[i].href = 'https://' + m[1] + '/settings/widgets/';
+})();
+</script>
 </main></body></html>
