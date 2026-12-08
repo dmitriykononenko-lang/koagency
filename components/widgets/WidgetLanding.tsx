@@ -4,7 +4,7 @@ import { Link } from '@/lib/router-shim';
 import { ArrowUpRight, Check } from 'lucide-react';
 import { PRIMARY_EMAIL, PRIMARY_PHONE, PRIMARY_PHONE_TEL } from '@/lib/contacts';
 import { widgetsData } from '@/data/widgets';
-import { AMO_MARKET_NOTE, AMO_MARKET_URL, widgetPages, type WidgetPageConfig } from '@/data/widgetPages';
+import { AMO_MARKET_NOTE, AMO_MARKET_URL, widgetPages, type WidgetPageConfig, type WidgetScreen } from '@/data/widgetPages';
 import { WidgetDemo } from './WidgetDemos';
 
 const idx = 'font-mono text-xs uppercase tracking-wider text-[#666]';
@@ -18,6 +18,30 @@ function SectionHead({ n, label, title, subtitle }: { n: string; label: string; 
       <div>
         <h2 className="text-3xl font-bold tracking-tight text-[#101010] sm:text-4xl">{title}</h2>
         {subtitle && <p className="mt-3 text-[#666]">{subtitle}</p>}
+      </div>
+    </div>
+  );
+}
+
+/** Скриншот интерфейса в рамке окна. */
+function Screen({ s, priority = false }: { s: WidgetScreen; priority?: boolean }) {
+  return (
+    <div className="overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_24px_48px_-24px_rgba(16,16,16,0.25)]">
+      <div className="flex items-center gap-1.5 border-b border-black/5 bg-[#fafafa] px-4 py-2.5">
+        <span className="h-2 w-2 rounded-full bg-black/15" />
+        <span className="h-2 w-2 rounded-full bg-black/15" />
+        <span className="h-2 w-2 rounded-full bg-black/15" />
+      </div>
+      <div className="flex justify-center bg-[#f6f6f6]">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={s.src}
+          width={s.width}
+          height={s.height}
+          alt={s.title}
+          loading={priority ? 'eager' : 'lazy'}
+          className={`h-auto w-full ${s.width > 700 ? '' : 'max-w-[560px]'}`}
+        />
       </div>
     </div>
   );
@@ -83,7 +107,7 @@ export function WidgetLanding({ slug }: { slug: string }) {
               ))}
             </div>
           </div>
-          <WidgetDemo kind={w.demo} />
+          {w.screens?.length ? <Screen s={w.screens[0]} priority /> : <WidgetDemo kind={w.demo} />}
         </div>
       </section>
 
@@ -116,6 +140,20 @@ export function WidgetLanding({ slug }: { slug: string }) {
       <section className="border-b border-black/5 bg-[#f5f5f5] px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto max-w-6xl">
           <SectionHead n="02" label="Возможности" title="Что умеет" />
+          {w.screens && w.screens.length > 1 && (
+            <div className="mb-12 grid gap-6 md:grid-cols-2">
+              {/* Первый скриншот уже стоит на первом экране */}
+              {w.screens.slice(1).map((s) => (
+                <figure key={s.src} className={s.width > 600 ? 'md:col-span-2' : ''}>
+                  <Screen s={s} />
+                  <figcaption className="mt-4">
+                    <b className="block text-[17px] font-semibold">{s.title}</b>
+                    <span className="text-sm leading-relaxed text-[#666]">{s.caption}</span>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          )}
           <div className="grid border-t border-l border-black/10 sm:grid-cols-2 lg:grid-cols-3">
             {w.features.map(([t, d], i) => (
               <div key={t} className="border-r border-b border-black/10 bg-white p-7 transition-colors hover:bg-[#fffafa]">

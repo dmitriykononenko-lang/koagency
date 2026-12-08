@@ -25,6 +25,16 @@ export interface WidgetPageConfig {
   faq: [string, string][];
   links: WidgetPageLink[];
   related: string[];
+  /** Скриншоты настоящего интерфейса: первый идёт в первый экран вместо демо, все — галереей. */
+  screens?: WidgetScreen[];
+}
+
+export interface WidgetScreen {
+  src: string;
+  width: number;
+  height: number;
+  title: string;
+  caption: string;
 }
 
 export const AMO_MARKET_URL = 'https://www.amocrm.ru/marketplace';
@@ -242,6 +252,14 @@ export const widgetPages: Record<string, WidgetPageConfig> = {
       { label: 'Политика конфиденциальности', href: '/widgets/client-time/privacy.html' },
     ],
     related: ['raspredelenie', 'dubli'],
+    // Из одобренной галереи карточки client_time_ko в amoМаркете (снято в amo на демо-контактах).
+    screens: [
+      { src: '/widgets/client-time/screens/1.webp', width: 499, height: 616, title: 'Время клиента прямо у номера', caption: 'Флаг и местное время в карточке. Зелёный: рабочее время, оранжевый: нерабочее, красный: ошибка в номере' },
+      { src: '/widgets/client-time/screens/2.webp', width: 499, height: 616, title: 'Всё о номере при наведении', caption: 'Страна, город, разница с вашим временем и когда начнётся рабочий день клиента' },
+      { src: '/widgets/client-time/screens/3.webp', width: 499, height: 616, title: 'Предупреждение перед звонком', caption: 'В нерабочее время клиента виджет напомнит об этом в меню номера и попросит подтвердить звонок' },
+      { src: '/widgets/client-time/screens/4.webp', width: 806, height: 377, title: 'Метки и в списках', caption: 'Время клиента видно прямо в списке контактов: звоните тем, у кого сейчас рабочее время' },
+      { src: '/widgets/client-time/screens/5.webp', width: 654, height: 616, title: 'Настройка под вашу команду', caption: 'Рабочие часы, дни, вид метки, поля контакта и заполнение всей базы' },
+    ],
   },
 
   'task-templates': {
