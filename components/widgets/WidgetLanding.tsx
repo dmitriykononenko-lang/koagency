@@ -6,17 +6,18 @@ import { PRIMARY_EMAIL, PRIMARY_PHONE, PRIMARY_PHONE_TEL } from '@/lib/contacts'
 import { widgetsData } from '@/data/widgets';
 import { AMO_MARKET_NOTE, AMO_MARKET_URL, widgetPages, type WidgetPageConfig, type WidgetScreen } from '@/data/widgetPages';
 import { WidgetDemo } from './WidgetDemos';
+import { WidgetGallery } from './WidgetGallery';
 
 const idx = 'font-mono text-xs uppercase tracking-wider text-[#666]';
 
-function SectionHead({ n, label, title, subtitle }: { n: string; label: string; title: string; subtitle?: string }) {
+function SectionHead({ n, label, title, subtitle, id }: { n: string; label: string; title: string; subtitle?: string; id?: string }) {
   return (
     <div className="mb-10 grid gap-4 md:grid-cols-[4fr_8fr] md:items-end md:gap-10">
       <span className={idx}>
         <b className="font-medium text-[#E60000]">{n}</b> / {label}
       </span>
       <div>
-        <h2 className="text-3xl font-bold tracking-tight text-[#101010] sm:text-4xl">{title}</h2>
+        <h2 id={id} className="text-3xl font-bold tracking-tight text-[#101010] sm:text-4xl">{title}</h2>
         {subtitle && <p className="mt-3 text-[#666]">{subtitle}</p>}
       </div>
     </div>
@@ -59,6 +60,20 @@ export function WidgetLanding({ slug }: { slug: string }) {
     ? { ...page, status: 'в amoМаркете', primaryCta: 'Установить в amoCRM', installUrl: marketUrl }
     : page;
   const ext = isExternal(w.installUrl);
+  const gallery = w.gallery?.length ? w.gallery : null;
+  // Номера и фон секций по порядку вывода: чётные серые. «Поддержка» всегда белая.
+  let secN = 0;
+  const sec = () => {
+    secN += 1;
+    return { n: String(secN).padStart(2, '0'), bg: secN % 2 === 0 ? 'bg-[#f5f5f5]' : '' };
+  };
+  const sWhy = sec();
+  const sFeatures = sec();
+  const sGallery = gallery ? sec() : null;
+  const sHow = sec();
+  const sPricing = sec();
+  const sFaq = sec();
+  const sSupport = sec();
 
   return (
     <div className="min-h-screen bg-white text-[#101010]">
@@ -112,9 +127,9 @@ export function WidgetLanding({ slug }: { slug: string }) {
       </section>
 
       {/* Без виджета и с виджетом */}
-      <section className="border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8">
+      <section className={`border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8 ${sWhy.bg}`}>
         <div className="mx-auto max-w-6xl">
-          <SectionHead n="01" label="Зачем" title={w.why.title} subtitle={w.why.subtitle} />
+          <SectionHead n={sWhy.n} label="Зачем" title={w.why.title} subtitle={w.why.subtitle} />
           <div className="grid gap-4 md:grid-cols-2">
             {[w.why.bad, w.why.good].map(([title, items], i) => (
               <div key={title} className={`rounded-2xl bg-white p-7 ${i ? 'border-[1.5px] border-[#101010]' : 'border border-black/10'}`}>
@@ -137,9 +152,9 @@ export function WidgetLanding({ slug }: { slug: string }) {
       </section>
 
       {/* Возможности */}
-      <section className="border-b border-black/5 bg-[#f5f5f5] px-4 py-20 sm:px-6 lg:px-8">
+      <section className={`border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8 ${sFeatures.bg}`}>
         <div className="mx-auto max-w-6xl">
-          <SectionHead n="02" label="Возможности" title="Что умеет" />
+          <SectionHead n={sFeatures.n} label="Возможности" title="Что умеет" />
           {w.screens && w.screens.length > 1 && (
             <div className="mb-12 grid gap-6 md:grid-cols-2">
               {/* Первый скриншот уже стоит на первом экране */}
@@ -166,10 +181,23 @@ export function WidgetLanding({ slug }: { slug: string }) {
         </div>
       </section>
 
+      {/* Реальные скриншоты интерфейса */}
+      {gallery && sGallery && (
+        <section aria-labelledby={`${slug}-gallery-title`} className={`border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8 ${sGallery.bg}`}>
+          <div className="mx-auto max-w-6xl">
+            <WidgetGallery
+              slug={slug}
+              shots={gallery}
+              head={<SectionHead id={`${slug}-gallery-title`} n={sGallery.n} label="Интерфейс" title="Как выглядит" subtitle="Экраны версии 1.4.2 на демо-данных" />}
+            />
+          </div>
+        </section>
+      )}
+
       {/* Шаги */}
-      <section id="how" className="scroll-mt-24 border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8">
+      <section id="how" className={`scroll-mt-24 border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8 ${sHow.bg}`}>
         <div className="mx-auto max-w-6xl">
-          <SectionHead n="03" label="Как начать" title="Три шага" />
+          <SectionHead n={sHow.n} label="Как начать" title="Три шага" />
           <div className="relative grid gap-8 md:grid-cols-3 md:gap-0">
             <div className="absolute top-4 right-0 left-0 hidden h-px bg-black/10 md:block" />
             {w.steps.map(([t, d], i) => (
@@ -190,10 +218,10 @@ export function WidgetLanding({ slug }: { slug: string }) {
       </section>
 
       {/* Стоимость */}
-      <section id="pricing" className="scroll-mt-24 border-b border-black/5 bg-[#f5f5f5] px-4 py-20 sm:px-6 lg:px-8">
+      <section id="pricing" className={`scroll-mt-24 border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8 ${sPricing.bg}`}>
         <div className="mx-auto max-w-6xl">
           <SectionHead
-            n="04"
+            n={sPricing.n}
             label="Стоимость"
             title={w.pricing.free ? 'Бесплатно' : w.pricing.plans ? 'Тарифы' : w.pricing.invoice ? 'Подписка' : 'Цена в amoМаркете'}
             subtitle={w.pricing.note}
@@ -255,9 +283,9 @@ export function WidgetLanding({ slug }: { slug: string }) {
       </section>
 
       {/* Вопросы */}
-      <section className="border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8">
+      <section className={`border-b border-black/5 px-4 py-20 sm:px-6 lg:px-8 ${sFaq.bg}`}>
         <div className="mx-auto max-w-6xl">
-          <SectionHead n="05" label="Вопросы" title="Частые вопросы" />
+          <SectionHead n={sFaq.n} label="Вопросы" title="Частые вопросы" />
           <div className="border-t border-black/10">
             {w.faq.map(([q, a], i) => (
               <details key={q} open={i === 0} className="group border-b border-black/10 py-5">
@@ -276,7 +304,7 @@ export function WidgetLanding({ slug }: { slug: string }) {
       <section id="support" className="scroll-mt-24 px-4 py-20 sm:px-6 lg:px-8">
         <div className="mx-auto grid max-w-6xl gap-12 md:grid-cols-[7fr_5fr]">
           <div>
-            <SectionHead n="06" label="Поддержка" title="Поддержка и документы" />
+            <SectionHead n={sSupport.n} label="Поддержка" title="Поддержка и документы" />
             <div className="border-t border-black/10">
               {w.links.map((l) => (
                 <a
