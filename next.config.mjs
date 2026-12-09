@@ -38,6 +38,16 @@ const nextConfig = {
     ];
   },
 
+  // Страницы поддержки в едином шаблоне KO (ko_support_pages) лежат статикой в public/.
+  // Адрес без .html зашит в manifest виджета, поэтому отдаём файл по прежнему URL.
+  async rewrites() {
+    return {
+      beforeFiles: [
+        { source: '/widgets/task-templates/support', destination: '/widgets/task-templates/support.html' },
+      ],
+    };
+  },
+
   // Базовые security и SEO заголовки
   async headers() {
     return [

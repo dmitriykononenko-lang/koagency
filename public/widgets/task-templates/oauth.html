@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Виджет «Шаблоны задач» подключён</title><style>body{margin:0;background:#f6f6f6;color:#141414;font:16px/1.55 -apple-system,"Segoe UI",Roboto,Arial,sans-serif}main{max-width:760px;margin:0 auto;padding:40px 20px 56px}h1{font-size:30px;line-height:1.2;margin:0 0 6px}.sub{color:#6f6f6f;margin:0 0 24px}a{color:#d22730}footer{margin-top:36px;color:#8a8a8a;font-size:14px}[hidden]{display:none}</style></head><body><main>
+<!-- Страница перенаправления после установки «Шаблонов задач» (redirect_uri в «Мое приложение»).
+     amoCRM присылает сюда referer = адрес аккаунта: по нему ставим ссылку «назад» в настройки виджетов. -->
+<h1>Виджет «Шаблоны задач» подключён</h1>
+<p class="sub">Остался один шаг: укажите телефон для связи в настройках виджета.</p>
+<p id="generic">Вернитесь в свой аккаунт amoCRM и откройте настройки виджета «Шаблоны задач».</p>
+<p id="back" hidden><a class="back" href="#">Открыть настройки виджетов</a></p>
+<footer><a href="/widgets/task-templates/instruction">Инструкция</a> · <a href="/widgets/task-templates/support">Поддержка</a> · <a href="/widgets/task-templates/privacy">Политика конфиденциальности</a></footer>
+<script>
+(function () {
+  var ref = (new URLSearchParams(location.search).get('referer') || '').toLowerCase();
+  history.replaceState(null, '', location.pathname); // код авторизации не оставляем в адресе
+  // Только поддомены amoCRM и Kommo, чтобы ссылка «назад» не вела на чужой сайт.
+  var m = ref.match(/^(?:https?:\/\/)?([a-z0-9-]+\.(amocrm\.ru|amocrm\.com|kommo\.com))\/?$/);
+  if (!m) return;
+  document.getElementById('generic').hidden = true;
+  document.getElementById('back').hidden = false;
+  document.querySelector('.back').href = 'https://' + m[1] + '/settings/widgets/';
+})();
+</script>
+</main></body></html>
