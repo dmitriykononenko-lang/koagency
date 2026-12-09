@@ -38,6 +38,10 @@ a:hover{color:var(--accent-hover)}
 .label{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 h1{font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
 .lead{font-size:18px;color:var(--muted);margin:0;max-width:640px}
+.install{margin:24px 0 0}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none}
+.btn:hover{background:var(--accent-hover);color:#fff}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
 .toc a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;text-decoration:none;color:var(--text)}
 .toc a:hover{border-color:var(--accent);color:var(--accent)}
@@ -91,7 +95,7 @@ ul.list li{margin:0 0 6px}
 <div class="head">
 <p class="label">Виджет для amoCRM · KO:AGENCY</p>
 <h1>Поддержка виджета «Время и страна клиента»</h1>
-<p class="lead">Виджет «Время и страна · KO:AGENCY» для amoCRM. Отвечаем в течение рабочего дня.</p>
+<p class="lead">Виджет «Время и страна · KO:AGENCY» для amoCRM. Отвечаем в течение рабочего дня.</p><p class="install"><a class="btn" href="https://www.amocrm.ru/oauth?client_id=e295d466-6397-4097-b45e-e98f94ca337c" target="_blank" rel="noopener" referrerpolicy="no-referrer">Установить в amoCRM</a></p>
 <ul class="toc" aria-label="Разделы страницы"><li><a href="#start">Как начать</a></li><li><a href="#faq">Частые вопросы</a></li><li><a href="#request">Что прислать в обращении</a></li><li><a href="#contacts">Как связаться</a></li></ul>
 </div>
 <section id="start"><h2><span class="n">01</span>Как начать</h2><ol class="steps"><li>Установите виджет и откройте его настройки. Укажите телефон для связи и сохраните: без него виджет не включится.</li><li>На вкладке «Настройки» задайте рабочие часы и дни клиента.</li><li>Чтобы фильтровать по стране, создайте в контактах поля и выберите их на вкладке «Поля».</li><li>На вкладке «База» нажмите «Проверить базу», затем «Заполнить контакты». Не закрывайте вкладку до конца.</li></ol></section><section id="faq"><h2><span class="n">02</span>Частые вопросы</h2><div class="faq"><details open><summary>Метка не появилась</summary><p>Обновите страницу с очисткой кэша и проверьте, что номер записан с кодом страны.</p></details><details><summary>Серая метка с кодом страны</summary><p>В стране несколько поясов, и по этому номеру пояс не определить.</p></details><details><summary>Красная метка</summary><p>Такого номера нет в плане нумерации. Часто это лишняя 7 от другой интеграции.</p></details><details><summary>Регион не совпадает с городом клиента</summary><p>Виджет показывает место выдачи номера, а не где человек сейчас. У мобильных номеров многих стран регион не определить.</p></details><details><summary>Почему значения на английском</summary><p>Так фильтры одинаковы у всех менеджеров.</p></details></div></section><section id="request"><h2><span class="n">03</span>Что прислать в обращении</h2><p>Адрес аккаунта, ID контакта или сделки и что вы ожидали увидеть.</p><p class="note">Пароль от аккаунта мы никогда не просим.</p></section><section id="contacts" class="contacts"><h2><span class="n">04</span>Как связаться</h2><dl><dt>Почта</dt><dd><a href="mailto:hello@koagency.me">hello@koagency.me</a></dd><dt>Ответ</dt><dd>в течение рабочего дня</dd></dl></section>

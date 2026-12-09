@@ -38,6 +38,10 @@ a:hover{color:var(--accent-hover)}
 .label{font:500 12px/1.4 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 12px}
 h1{font-size:clamp(28px,5vw,38px);line-height:1.15;letter-spacing:-.01em;margin:0 0 12px;font-weight:600}
 .lead{font-size:18px;color:var(--muted);margin:0;max-width:640px}
+.install{margin:24px 0 0}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;line-height:1.3;text-decoration:none}
+.btn:hover{background:var(--accent-hover);color:#fff}
+.btn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .toc{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 0;padding:0;list-style:none}
 .toc a{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--surface);font-size:14px;text-decoration:none;color:var(--text)}
 .toc a:hover{border-color:var(--accent);color:var(--accent)}
@@ -91,7 +95,7 @@ ul.list li{margin:0 0 6px}
 <div class="head">
 <p class="label">amoCRM widget · KO:AGENCY</p>
 <h1>Client time and country support</h1>
-<p class="lead">Client Time · KO:AGENCY widget for amoCRM. We reply within one business day.</p>
+<p class="lead">Client Time · KO:AGENCY widget for amoCRM. We reply within one business day.</p><p class="install"><a class="btn" href="https://www.kommo.com/oauth/?client_id=e295d466-6397-4097-b45e-e98f94ca337c" target="_blank" rel="noopener" referrerpolicy="no-referrer">Install in Kommo</a></p>
 <ul class="toc" aria-label="On this page"><li><a href="#start">Getting started</a></li><li><a href="#faq">FAQ</a></li><li><a href="#request">What to include in your request</a></li><li><a href="#contacts">How to reach us</a></li></ul>
 </div>
 <section id="start"><h2><span class="n">01</span>Getting started</h2><ol class="steps"><li>Install the widget and open its settings. Enter your contact phone and save: the widget turns on only after that.</li><li>On the Settings tab, set the client's business hours and days.</li><li>To filter by country, create contact fields and select them on the Fields tab.</li><li>On the Database tab, click Check database, then Fill contacts. Keep the tab open until it finishes.</li></ol></section><section id="faq"><h2><span class="n">02</span>FAQ</h2><div class="faq"><details open><summary>The label does not appear</summary><p>Hard-refresh the page and check that the number includes a country code.</p></details><details><summary>Grey label with a country code</summary><p>The country has several time zones, and this number does not identify one.</p></details><details><summary>Red label</summary><p>The number is not in the numbering plan. Often another integration added an extra 7.</p></details><details><summary>The region differs from the client's city</summary><p>The widget shows where the number was issued, not where the person is now. For mobile numbers in many countries the region is unknown.</p></details><details><summary>Why values are in English</summary><p>So filters are the same for every manager.</p></details></div></section><section id="request"><h2><span class="n">03</span>What to include in your request</h2><p>Your account address, the contact or lead ID and what you expected to see.</p><p class="note">We never ask for your account password.</p></section><section id="contacts" class="contacts"><h2><span class="n">04</span>How to reach us</h2><dl><dt>Email</dt><dd><a href="mailto:hello@koagency.me">hello@koagency.me</a></dd><dt>Response</dt><dd>within one business day</dd></dl></section>
