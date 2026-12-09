@@ -39,6 +39,8 @@ export const widgetsData: Record<string, Widget> = {
       'Повторный клиент уходит к своему менеджеру',
     ],
     tags: ['Сделки', 'Отдел продаж', 'amoCRM'],
+    // Установка в один клик (публичное приложение raspredelenie_ko, ставится опубликованная версия)
+    amoMarketUrl: 'https://www.amocrm.ru/oauth?client_id=a9b5cbba-7527-405c-8c07-9c41bbc2f5b5',
     href: '/widgets/raspredelenie',
   },
   dubli: {
