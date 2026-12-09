@@ -56,7 +56,7 @@ export function WidgetLanding({ slug }: { slug: string }) {
   // Карточка опубликована в amoМаркете: главная кнопка ведёт на неё.
   const marketUrl = widgetsData[slug]?.amoMarketUrl;
   const w: WidgetPageConfig = marketUrl
-    ? { ...page, status: 'в amoМаркете', primaryCta: 'Установить из amoМаркета', installUrl: marketUrl }
+    ? { ...page, status: 'в amoМаркете', primaryCta: 'Установить в amoCRM', installUrl: marketUrl }
     : page;
   const ext = isExternal(w.installUrl);
 

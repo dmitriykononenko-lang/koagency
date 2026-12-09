@@ -136,7 +136,7 @@ export function WidgetsIndexPage() {
                         rel="noopener noreferrer"
                         className="relative z-10 inline-flex items-center gap-1 rounded-full bg-[#E60000] px-3 py-1 text-xs font-semibold text-white transition-colors hover:bg-[#c40000]"
                       >
-                        Установить из amoМаркета
+                        Установить в amoCRM
                         <ArrowUpRight className="h-3.5 w-3.5" />
                       </a>
                     ) : (
