@@ -357,7 +357,7 @@ export const widgetPages: Record<string, WidgetPageConfig> = {
         ['6 месяцев', '2 490 ₽', '≈ 415 ₽ в месяц'],
         ['12 месяцев', '3 990 ₽', '≈ 333 ₽ в месяц'],
       ],
-      payNote: 'Оплата через amoМаркет',
+      payNote: 'Оплата по счёту KO',
     },
     data: {
       title: 'Ваши данные остаются в amoCRM',
